@@ -774,7 +774,7 @@ def check_guest_booking(browser, origin):
     assert state['id'] == 'e13'
     expect(page.locator('#booking-next-date')).to_have_value('e20')
     page.locator('#booking-change-form button[type=submit]').click()
-    expect(page.locator('.booking-manage-feedback')).to_contain_text('Запись подтверждена')
+    expect(page.locator('.booking-manage-feedback')).to_have_text('Мы перенесли твою запись.')
     assert state['id'] == 'e20'
     page.locator('#booking-cancel').click()
     page.locator('#booking-cancel-no').click()
