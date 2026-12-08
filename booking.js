@@ -78,7 +78,7 @@
     current = data;
     const choices = ((await info)?.evenings || []).filter(item => item.id !== data.evening?.id && Number.isFinite(new Date(item.starts_at).getTime()));
     const closed = data.evening && !['published', 'active'].includes(data.evening.status);
-    const status = data.booked ? 'Запись подтверждена' : closed ? 'Запись на этот вечер закрыта' : data.evening ? 'Место пока не подтверждено' : 'Сейчас нет активной записи';
+    const status = data.booked ? 'Запись подтверждена' : closed ? 'Запись на этот вечер закрыта' : data.evening ? 'Место пока не подтверждено' : 'Ты пока не записан ни на один вечер';
     panel.innerHTML = '<div class="booking-manage-heading"><p class="eyebrow">Твоя запись</p><button type="button" class="booking-manage-hide">Скрыть <span aria-hidden="true">↑</span></button></div>' +
       '<p class="booking-manage-status">' + escape(status) + '</p>' +
       '<h3 class="booking-manage-title" tabindex="-1">' + (data.evening ? escape(date(data.evening.starts_at)) + ' · ' + escape(time(data.evening.starts_at)) : 'Выбери следующий вечер') + '</h3>' +
@@ -126,7 +126,7 @@
       const data = await request(payload);
       await render(data);
       window.dispatchEvent(new CustomEvent('booking:changed', { detail: data }));
-      feedback(payload.action === 'cancel' ? 'Запись отменена.' : data.booked ? 'Запись подтверждена на выбранный вечер.' : 'Заявка сохранена. Место пока не подтверждено.');
+      feedback(payload.action === 'cancel' ? 'Запись отменена.' : data.booked ? 'Мы перенесли твою запись.' : 'Заявка сохранена. Место пока не подтверждено.');
       panel.querySelector('.booking-manage-title').focus();
       for (const id of new Set([oldId, data.evening?.id].filter(Boolean))) window.dispatchEvent(new CustomEvent('booking:submitted', { detail: { eveningId: id } }));
     } catch (error) { feedback(error.message || 'Не получилось сохранить. Попробуй ещё раз.', true); }
