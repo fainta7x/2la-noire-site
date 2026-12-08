@@ -27,7 +27,7 @@ PAGES = {
 
     '': 'Спортивная мафия в Туле',
     'igry/': 'Расписание и запись',
-    'novichkam/': 'Твой первый вечер',
+    'novichkam/': 'Как проходит вечер для новичков',
     'pravila/': 'Правила спортивной мафии',
     'foto/': 'Фото с игр',
     'rating/': 'Клубный рейтинг',
@@ -784,11 +784,11 @@ def check_guest_booking(browser, origin):
     expect(page.locator('.booking-manage-feedback')).to_contain_text('Запись отменена')
     page.reload()
     page.locator('#booking-management-link').click()
-    expect(page.locator('#booking-management')).to_contain_text('Сейчас нет активной записи')
+    expect(page.locator('#booking-management')).to_contain_text('Ты пока не записан ни на один вечер')
     context.clear_cookies()
     page.evaluate('localStorage.clear()')
     page.goto(origin + 'igry/#booking=' + state['token'])
-    expect(page.locator('#booking-management')).to_contain_text('Сейчас нет активной записи')
+    expect(page.locator('#booking-management')).to_contain_text('Ты пока не записан ни на один вечер')
     assert state['token'] not in page.url
     assert page.evaluate('document.documentElement.scrollWidth') <= 390
     context.close()
