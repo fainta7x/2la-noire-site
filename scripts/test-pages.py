@@ -27,7 +27,7 @@ PAGES = {
 
     '': 'Спортивная мафия в Туле',
     'igry/': 'Расписание и запись',
-    'novichkam/': 'Как проходит вечер для новичков',
+    'novichkam/': 'Твой первый вечер',
     'pravila/': 'Правила спортивной мафии',
     'foto/': 'Фото с игр',
     'rating/': 'Клубный рейтинг',
@@ -774,7 +774,7 @@ def check_guest_booking(browser, origin):
     assert state['id'] == 'e13'
     expect(page.locator('#booking-next-date')).to_have_value('e20')
     page.locator('#booking-change-form button[type=submit]').click()
-    expect(page.locator('.booking-manage-feedback')).to_have_text('Мы перенесли твою запись.')
+    expect(page.locator('.booking-manage-feedback')).to_contain_text('Запись подтверждена')
     assert state['id'] == 'e20'
     page.locator('#booking-cancel').click()
     page.locator('#booking-cancel-no').click()
@@ -784,11 +784,11 @@ def check_guest_booking(browser, origin):
     expect(page.locator('.booking-manage-feedback')).to_contain_text('Запись отменена')
     page.reload()
     page.locator('#booking-management-link').click()
-    expect(page.locator('#booking-management')).to_contain_text('Ты пока не записан ни на один вечер')
+    expect(page.locator('#booking-management')).to_contain_text('Сейчас нет активной записи')
     context.clear_cookies()
     page.evaluate('localStorage.clear()')
     page.goto(origin + 'igry/#booking=' + state['token'])
-    expect(page.locator('#booking-management')).to_contain_text('Ты пока не записан ни на один вечер')
+    expect(page.locator('#booking-management')).to_contain_text('Сейчас нет активной записи')
     assert state['token'] not in page.url
     assert page.evaluate('document.documentElement.scrollWidth') <= 390
     context.close()
