@@ -55,7 +55,7 @@
         '</div>' +
         '<div class="join-form-card">' +
           '<h3 id="join-form-heading" tabindex="-1">' + (selected ? 'Оставь контакт' : 'Узнать о следующей игре') + '</h3>' +
-          '<p class="join-sub" id="join-instructions">' + (selected ? 'Оставь имя и контакт. Входить в личный кабинет не нужно.' : 'Напишем, когда появится дата.') + '</p>' +
+          '<p class="join-sub" id="join-instructions">' + (selected ? 'Напиши своё имя и как с тобой связаться. Личный кабинет для этой записи не нужен.' : 'Напишем, когда появится дата.') + '</p>' +
           '<form class="join-form" id="join-form">' +
             '<label class="join-field">Имя<input id="join-name" type="text" required minlength="2" maxlength="40" autocomplete="given-name" placeholder="Как к тебе обращаться"></label>' +
             '<fieldset class="join-kinds"><legend>Где с тобой связаться?</legend><div class="join-options">' +
@@ -191,11 +191,11 @@
           message.append('Если хочешь её перенести, ', link, '.');
         } else {
           heading.textContent = 'Заявка получена';
-          message.append(evening ? 'Место пока не подтверждено. Организатор тебе напишет или позвонит.' : 'Мы свяжемся с тобой, когда будем собираться на следующий вечер.');
+          message.append(evening ? 'Место пока не подтверждено. Организатор свяжется с тобой по указанному контакту.' : 'Организатор свяжется с тобой, когда появится дата.');
         }
         result.replaceChildren(heading, message);
         if (data.management_token && window.club.guestBooking?.accept(data.management_token, proof?.contactHash)) {
-          message.textContent = (data.booked === true ? '' : 'Место пока не подтверждено. ') + 'Перенести или отменить запись можно без регистрации. Сохрани ссылку из раздела «Моя запись».';
+          message.textContent = (data.booked === true ? '' : 'Место пока не подтверждено. ') + 'Перенести или отменить запись можно без регистрации. Сохрани персональную ссылку в разделе «Моя запись».';
           const manage = document.createElement('a');
           manage.className = 'primary-button';
           manage.href = '#my-booking';
